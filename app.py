@@ -1179,15 +1179,9 @@ elif page == "Vaccine Hub":
                 "CDPH · ACIP · CDC · Updated March 2026")
 
     # ── Helper: render one vaccine card ──────────────────────────────────────
-    def render_vaccine_card(v, color):
+    def render_vaccine_card(v, color, grp, age):
         req_badge = ('<span class="cp-badge cp-badge-red" style="font-size:0.65rem;">'
                      'CA Required</span>' if v.get("ca_required") else "")
-        factsheet_btn = (
-            f'<a href="{v["factsheet"]}" target="_blank" '
-            f'style="font-size:0.72rem;font-weight:600;color:#0066CC;'
-            f'text-decoration:none;border:1px solid #BFDBFE;border-radius:4px;'
-            f'padding:3px 10px;background:#EFF6FF;">'
-            f'CDPH Factsheet PDF</a>' if v.get("factsheet") else "")
 
         note_html = (
             f'<div style="background:#FFFBEB;border-left:3px solid #B45309;'
@@ -1216,11 +1210,23 @@ elif page == "Vaccine Hub":
             f"{note_html}</div>",
             unsafe_allow_html=True)
 
-        # Expandable "Why this vaccine matters"
-        with st.expander(f"Learn more — {v['name'][:45]}"):
+        # Unique session state key per vaccine
+        safe = (grp + "_" + age + "_" + v['name'])
+        safe = "".join(c if c.isalnum() else "_" for c in safe)[:80]
+        key = f"vhub_{safe}"
+        if key not in st.session_state:
+            st.session_state[key] = False
+
+        if st.button("Why this vaccine matters", key=f"btn_{safe}",
+                     use_container_width=True):
+            st.session_state[key] = not st.session_state[key]
+
+        if st.session_state[key]:
             st.markdown(
-                f"<div style='font-size:0.88rem;color:#1E3A5F;line-height:1.7;"
-                f"padding:4px 0;'>{v['why']}</div>",
+                f"<div style='background:#F0F7FF;border:1px solid #BFDBFE;"
+                f"border-radius:6px;padding:14px 16px;margin-top:-8px;"
+                f"font-size:0.88rem;color:#1E3A5F;line-height:1.7;'>"
+                f"{v['why']}</div>",
                 unsafe_allow_html=True)
             st.link_button("CDPH Guidance", v["url"], use_container_width=True)
 
@@ -1286,7 +1292,7 @@ elif page == "Vaccine Hub":
                     cols = st.columns(2)
                     for j, v in enumerate(row_v):
                         with cols[j]:
-                            render_vaccine_card(v, color)
+                            render_vaccine_card(v, color, group_key, age_label)
 
             # Footer note
             st.markdown(
