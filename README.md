@@ -6,7 +6,7 @@ A professional public health intelligence dashboard built with Python and Stream
 
 ## Live Demo
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://calipulse.streamlit.app)
+[[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://calipulse.streamlit.app)](https://calipulse-c8kaqhwfeyp87ai6hky4tc.streamlit.app)
 
 ---
 
