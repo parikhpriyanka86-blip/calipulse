@@ -154,7 +154,7 @@ Built by **Dr. Priyanka Parikh**, MBBS, MPH
 Epidemiologist / Medical Epidemiologist  
 San Benito County Health & Human Services
 
-This platform extends her applied public health data science work including R Shiny surveillance dashboards, the VaxGuide AI Python/Streamlit application, and outbreak monitoring tools deployed for San Benito County.
+This platform extends her applied public health data science work including R Shiny surveillance dashboards, the VaxGuide AI Python/Streamlit application, and outbreak monitoring tools.
 
 ---
 
